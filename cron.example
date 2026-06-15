@@ -1,0 +1,5 @@
+# dry-run 观察阶段：先启用此条目
+* * * * * . /etc/ci-watcher/ci-watcher.env && /usr/bin/python3 /opt/ci-watcher/ci_watcher.py --config /etc/ci-watcher/config.json --dry-run
+
+# 正式运行：确认 dry-run 行为符合预期后，禁用上一条并启用此条目
+# * * * * * . /etc/ci-watcher/ci-watcher.env && /usr/bin/python3 /opt/ci-watcher/ci_watcher.py --config /etc/ci-watcher/config.json

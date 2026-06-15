@@ -1,0 +1,52 @@
+name: RISC-V CI
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Build and test on RISC-V
+    runs-on: riscv64
+    timeout-minutes: 20
+    env:
+      PYTHON: /usr/bin/python3
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify RISC-V runner environment
+        run: |
+          set -eu
+          test "$(uname -m)" = "riscv64"
+          if [ -r /etc/os-release ]; then
+            cat /etc/os-release
+          fi
+          command -v "${PYTHON}"
+          "${PYTHON}" --version
+          "${PYTHON}" -c "import platform; print(platform.platform())"
+
+      - name: Build syntax check
+        run: |
+          set -eu
+          "${PYTHON}" -m py_compile ci_watcher.py tests/test_ci_watcher.py
+
+      - name: Run unit tests
+        run: |
+          set -eu
+          "${PYTHON}" -m unittest discover -s tests -v

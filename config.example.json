@@ -1,0 +1,11 @@
+{
+  "gitea_url": "http://133.133.135.53:20001",
+  "token_env": "CI_WATCHER_GITEA_TOKEN",
+  "silent_minutes": 30,
+  "retention_days": 7,
+  "dry_run_warning_interval_minutes": 30,
+  "state_file": "/var/lib/ci-watcher/state.json",
+  "lock_file": "/var/lib/ci-watcher/ci-watcher.lock",
+  "log_file": "/var/log/ci-watcher/ci-watcher.log",
+  "request_timeout_seconds": 15
+}
